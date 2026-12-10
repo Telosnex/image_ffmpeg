@@ -1,3 +1,0 @@
-* text=auto eol=lf
-# Upstream corpus files keep their exact bytes.
-test/fixtures/** -text

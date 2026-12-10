@@ -1,3 +1,9 @@
+## 1.2.0
+
+- `image_ffmpeg` is now a thin wrapper of `telosnex_ffmpeg` 1.0, the same package renamed, with audio decoding added. `ImageFfmpeg` and `ImageFfmpegWeb` are type aliases of `TelosnexFfmpeg` and `TelosnexFfmpegWeb`, so existing code compiles unchanged and also gets `decodeAudio`. This package no longer builds or downloads a library: `telosnex_ffmpeg` does.
+- Removed `package:image_ffmpeg/image_ffmpeg_bindings_generated.dart`. The C library and its functions are renamed to `telosnex_ffmpeg`; use `package:telosnex_ffmpeg/telosnex_ffmpeg_bindings_generated.dart`.
+- Flutter web builds install the web files in `web/kiln/telosnex_ffmpeg/`; `web/kiln/image_ffmpeg/` can be deleted. Plain Dart browser apps point `ImageFfmpegWeb.workerUri` at `telosnex_ffmpeg_worker.mjs` from `telosnex_ffmpeg`'s `lib/web/`.
+
 ## 1.1.3
 
 - Update FFmpeg from 9.0.2 to 9.1. It adds bounds and overflow checks to AVIF and HEIF parsing, fixes an overflow in the TIFF/DNG tile count, and reports out-of-order APNG chunks. The native libraries are rebuilt for every platform and the web.

@@ -29,17 +29,3 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 /build/
 /coverage/
-
-# Generated/downloaded native and Wasm dependencies.
-/build/
-/third_party/ffmpeg/
-/third_party/aom/
-/third_party/zlib/
-
-# Nested benchmark/test package state.
-/benchmark/.dart_tool/
-/benchmark/pubspec.lock
-/benchmark/wallpaper.jpg
-/native_test/.dart_tool/
-/native_test/pubspec.lock
-/native_test/test/failures/

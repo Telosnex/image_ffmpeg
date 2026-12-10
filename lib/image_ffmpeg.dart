@@ -1,13 +1,16 @@
-/// FFmpeg behind one asynchronous Dart API.
+/// The image API of `telosnex_ffmpeg` under the names of `image_ffmpeg`.
 ///
-/// Native platforms use a code asset through `dart:ffi`; browsers use a
-/// separately compiled C/WebAssembly module behind the same API.
+/// `image_ffmpeg` 1.2 has no native or Wasm code of its own. It depends on
+/// `telosnex_ffmpeg`, which builds or downloads the FFmpeg library.
+/// [ImageFfmpeg] is [TelosnexFfmpeg], so it also has the audio API, and
+/// [ImageFfmpegWeb] is [TelosnexFfmpegWeb].
 library;
 
-export 'src/ffmpeg.dart' show ImageFfmpeg;
-export 'src/web_config.dart' show ImageFfmpegWeb;
-export 'src/models.dart'
+import 'package:telosnex_ffmpeg/telosnex_ffmpeg.dart';
+
+export 'package:telosnex_ffmpeg/telosnex_ffmpeg.dart'
     show
+        AudioCodec,
         BoxAverageAlphaMode,
         EncodedImage,
         FfmpegCapabilities,
@@ -21,6 +24,15 @@ export 'src/models.dart'
         ImageOutput,
         JpegChroma,
         JpegImageOutput,
+        PcmAudio,
         PngImageOutput,
         RgbaImage,
-        ScaleFilter;
+        ScaleFilter,
+        TelosnexFfmpeg,
+        TelosnexFfmpegWeb;
+
+/// The old name of [TelosnexFfmpeg].
+typedef ImageFfmpeg = TelosnexFfmpeg;
+
+/// The old name of [TelosnexFfmpegWeb].
+typedef ImageFfmpegWeb = TelosnexFfmpegWeb;

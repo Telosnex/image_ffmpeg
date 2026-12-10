@@ -4,23 +4,7 @@
 .idea/
 .vscode/
 build/
-coverage/
-third_party/
-
-# Development harnesses and their large fixture corpus are not consumer assets.
-benchmark/
-native_test/
 test/
-
-# Flutter example build state is unnecessary, but keep source example optional?
-example/.dart_tool/
-example/build/
-example/android/.gradle/
-example/ios/Pods/
-
-# The four lib/web runtime assets are intentionally published and bundled by
-# Flutter; do not exclude them here.
-
+pubspec.lock
 *.log
 .DS_Store
-pubspec.lock

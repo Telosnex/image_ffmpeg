@@ -20,21 +20,14 @@ jobs:
   unit:
     name: Unit
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: Telosnex/telosnex_ci_tools/actions/setup-flutter@cc3eff6ad357ebf4e3fdb069e2d44307e2dcc28d # v0.5.29
       - uses: Telosnex/telosnex_ci_tools/actions/lint@cc3eff6ad357ebf4e3fdb069e2d44307e2dcc28d # v0.5.29
-      - run: dart pub get --no-example
-      - run: dart format --output=none --set-exit-if-changed lib test tool
-      # The package: the example is a Flutter app (dart pub get --no-example).
-      - run: dart analyze --fatal-infos lib test tool
-      - run: dart run tool/verify_artifacts.dart
-      # Authenticated: anonymous GitHub API calls share a small rate limit.
-      - run: dart run kiln:check
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - run: dart run tool/update_browser_corpus_manifest.dart --check
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed lib test example
+      - run: dart analyze --fatal-infos
       - run: dart test -r expanded
